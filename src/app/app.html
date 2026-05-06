@@ -3,12 +3,60 @@
 
   <main>
     <app-hero></app-hero>
-    <app-marquee-strip></app-marquee-strip>
-    <app-services></app-services>
-    <app-solutions></app-solutions>
-    <app-collaborations></app-collaborations>
-    <app-cta></app-cta>
+
+    @defer (on viewport) {
+      <app-marquee-strip></app-marquee-strip>
+    } @placeholder {
+      <section class="section-placeholder small-placeholder"></section>
+    }
+
+    <section id="features" class="defer-anchor">
+      @defer (on viewport) {
+        <app-services></app-services>
+      } @placeholder {
+        <div class="section-placeholder">
+          <div class="placeholder-badge"></div>
+          <div class="placeholder-title"></div>
+          <div class="placeholder-cards">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      } @loading {
+        <div class="section-placeholder">Loading services...</div>
+      }
+    </section>
+
+    <section id="benefits" class="defer-anchor">
+      @defer (on viewport) {
+        <app-solutions></app-solutions>
+      } @placeholder {
+        <div class="section-placeholder">
+          <div class="placeholder-title"></div>
+          <div class="placeholder-grid"></div>
+        </div>
+      } @loading {
+        <div class="section-placeholder">Loading solutions...</div>
+      }
+    </section>
+
+    @defer (on viewport) {
+      <app-collaborations></app-collaborations>
+    } @placeholder {
+      <section class="section-placeholder"></section>
+    }
+
+    @defer (on viewport) {
+      <app-cta></app-cta>
+    } @placeholder {
+      <section class="section-placeholder cta-placeholder"></section>
+    }
   </main>
 
-  <app-footer></app-footer>
+  @defer (on viewport) {
+    <app-footer></app-footer>
+  } @placeholder {
+    <footer class="section-placeholder footer-placeholder"></footer>
+  }
 </div>

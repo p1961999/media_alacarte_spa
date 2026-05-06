@@ -40,3 +40,70 @@ main > * {
   position: relative;
   z-index: 1;
 }
+
+.defer-anchor {
+  position: relative;
+  min-height: 120px;
+}
+
+.section-placeholder {
+  width: min(100%, 1080px);
+  min-height: 320px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  color: rgba(255, 255, 255, 0.45);
+  text-align: center;
+}
+
+.small-placeholder {
+  min-height: 150px;
+  padding: 0;
+}
+
+.cta-placeholder {
+  min-height: 360px;
+}
+
+.footer-placeholder {
+  min-height: 280px;
+}
+
+.placeholder-badge {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 28px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.placeholder-title {
+  width: min(100%, 460px);
+  height: 48px;
+  margin: 0 auto 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.placeholder-cards {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr;
+  gap: 22px;
+}
+
+.placeholder-cards div,
+.placeholder-grid {
+  height: 260px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.placeholder-grid {
+  width: min(100%, 940px);
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .placeholder-cards {
+    grid-template-columns: 1fr;
+  }
+}
