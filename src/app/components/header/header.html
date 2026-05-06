@@ -1,0 +1,28 @@
+<header class="navbar">
+  <div class="logo">
+    <div class="logo-mark">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="logo-text">
+      <strong>media</strong>
+      <strong>alacarte</strong>
+    </div>
+  </div>
+
+  <nav class="nav-links">
+    @for (item of navItems; track item.sectionId) {
+      <button
+        type="button"
+        [class.active]="activeSection === item.sectionId"
+        (click)="scrollToSection(item.sectionId)"
+      >
+        {{ item.label }}
+      </button>
+    }
+  </nav>
+
+  <button class="login-btn">Login</button>
+</header>

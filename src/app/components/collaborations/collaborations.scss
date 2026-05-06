@@ -1,0 +1,122 @@
+.collaboration {
+  position: relative;
+  padding: 90px 7%;
+  text-align: center;
+  overflow: hidden;
+
+  > p:not(.section-label) {
+    color: #cfcfcf;
+    margin-bottom: 22px;
+  }
+}
+
+.section-label {
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 12px;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 58px);
+}
+
+.secondary-btn {
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.58);
+  color: #fff;
+  cursor: pointer;
+}
+
+.stats-card {
+  max-width: 980px;
+  margin: 42px auto 0;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ff2b68, #f21752);
+  color: #fff;
+
+  strong {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 6px;
+  }
+
+  span {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+  }
+}
+
+.orbit {
+  position: relative;
+  width: 460px;
+  height: 260px;
+  margin: 55px auto 0;
+  border-radius: 50%;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  animation: slowRotate 12s linear infinite;
+}
+
+.avatar {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent),
+    url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80');
+  background-size: cover;
+  border: 3px solid rgba(255, 255, 255, 0.22);
+}
+
+.avatar-one {
+  left: 40px;
+  top: 50px;
+}
+
+.avatar-two {
+  left: 170px;
+  top: 10px;
+}
+
+.avatar-three {
+  right: 55px;
+  top: 60px;
+}
+
+.avatar-four {
+  left: 120px;
+  bottom: 35px;
+}
+
+.avatar-five {
+  right: 130px;
+  bottom: 20px;
+}
+
+@keyframes slowRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .stats-card {
+    grid-template-columns: 1fr;
+  }
+
+  .orbit {
+    width: 320px;
+  }
+}

@@ -1,0 +1,307 @@
+.services {
+  position: relative;
+  padding: 30px 7% 110px;
+  text-align: center;
+  overflow: hidden;
+  background: transparent;
+}
+
+.services::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background:
+    radial-gradient(circle at 50% 4%, rgba(239, 44, 98, 0.16), transparent 18%),
+    radial-gradient(circle at 48% 0%, rgba(0, 157, 166, 0.15), transparent 25%),
+    radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    14px 14px;
+
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.services-bg-ring {
+  position: absolute;
+  right: 7%;
+  top: 180px;
+
+  width: 520px;
+  height: 520px;
+
+  border-radius: 50%;
+  border: 80px solid rgba(255, 255, 255, 0.035);
+
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.section-badge {
+  position: relative;
+  z-index: 1;
+
+  width: 72px;
+  height: 72px;
+
+  margin: 0 auto 28px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fb4058 0%, #e61b66 100%);
+}
+
+.section-badge span {
+  color: #ffffff;
+  font-size: 36px;
+  line-height: 1;
+}
+
+h2 {
+  position: relative;
+  z-index: 1;
+
+  margin: 0;
+  color: #ffffff;
+
+  font-size: clamp(42px, 5vw, 50px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.services-slider {
+  position: relative;
+  z-index: 1;
+
+  width: min(100%, 820px);
+  margin: 78px auto 0;
+}
+
+swiper-container {
+  width: 100%;
+  overflow: visible;
+}
+
+swiper-slide {
+  width: auto;
+}
+
+/* Card base */
+.service-card {
+  position: relative;
+
+  width: 180px;
+  height: 500px;
+
+  overflow: hidden;
+  border-radius: 30px;
+
+  background: #111;
+  cursor: pointer;
+
+  transition:
+    width 0.55s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.service-card.active {
+  width: 405px;
+}
+
+.service-card img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: cover;
+  object-position: center;
+
+  opacity: 0.9;
+  transition:
+    transform 0.6s ease,
+    opacity 0.35s ease;
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background:
+    linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.88) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.2), transparent 55%);
+}
+
+/* Active card content */
+.service-content {
+  position: absolute;
+  left: 28px;
+  right: 92px;
+  bottom: 28px;
+  z-index: 2;
+
+  text-align: left;
+}
+
+.service-content h3 {
+  margin: 0 0 12px;
+
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.service-content p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.circle-btn {
+  position: absolute;
+  right: 30px;
+  bottom: 40px;
+  z-index: 3;
+
+  width: 62px;
+  height: 62px;
+
+  display: grid;
+  place-items: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, #fb4058 0%, #e61b66 100%);
+  color: #ffffff;
+
+  font-size: 34px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+/* Inactive vertical label */
+.vertical-label {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+
+  width: 64px;
+  height: 190px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 30px 0 30px 30px;
+  background: linear-gradient(180deg, #fb4058 0%, #e83a52 100%);
+
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 600;
+
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@media (max-width: 900px) {
+  .services {
+    padding: 30px 18px 80px;
+  }
+
+  .services-slider {
+    width: 100%;
+    margin-top: 55px;
+  }
+
+  .service-card {
+    width: 150px;
+    height: 520px;
+  }
+
+  .service-card.active {
+    width: 330px;
+  }
+
+  .vertical-label {
+    width: 56px;
+    height: 165px;
+    font-size: 20px;
+  }
+
+  .service-content {
+    left: 22px;
+    right: 78px;
+  }
+
+  .service-content h3 {
+    font-size: 23px;
+  }
+
+  .circle-btn {
+    width: 54px;
+    height: 54px;
+    right: 22px;
+    bottom: 34px;
+  }
+}
+
+@media (max-width: 520px) {
+  .section-badge {
+    width: 58px;
+    height: 58px;
+  }
+
+  h2 {
+    font-size: 40px;
+  }
+
+  .service-card {
+    width: 115px;
+    height: 430px;
+  }
+
+  .service-card.active {
+    width: 270px;
+  }
+
+  .vertical-label {
+    width: 48px;
+    height: 145px;
+    font-size: 18px;
+  }
+
+  .service-content {
+    left: 18px;
+    right: 62px;
+    bottom: 22px;
+  }
+
+  .service-content h3 {
+    font-size: 21px;
+  }
+
+  .service-content p {
+    font-size: 13px;
+  }
+
+  .circle-btn {
+    width: 46px;
+    height: 46px;
+    right: 16px;
+    bottom: 28px;
+    font-size: 26px;
+  }
+}

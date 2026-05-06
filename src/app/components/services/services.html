@@ -1,0 +1,42 @@
+<section class="services" id="features">
+  <div class="services-bg-ring"></div>
+
+  <div class="section-badge">
+    <span>✣</span>
+  </div>
+
+  <h2>Our Services</h2>
+
+  <div class="services-slider">
+    <swiper-container #servicesSwiper init="false">
+      @for (service of services; track service.title; let i = $index) {
+        <swiper-slide>
+          <article
+            class="service-card"
+            [class.active]="activeIndex === i"
+            (click)="selectService(i)"
+          >
+            <img [src]="service.image" [alt]="service.title" />
+
+            <div class="card-overlay"></div>
+
+            @if (activeIndex === i) {
+              <div class="service-content">
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description }}</p>
+              </div>
+
+              <button class="circle-btn" type="button">
+                ↗
+              </button>
+            } @else {
+              <div class="vertical-label">
+                {{ service.shortTitle }}
+              </div>
+            }
+          </article>
+        </swiper-slide>
+      }
+    </swiper-container>
+  </div>
+</section>

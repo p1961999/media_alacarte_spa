@@ -1,0 +1,59 @@
+<section class="solutions" id="benefits">
+  <div class="solutions-bg-glow solutions-bg-left"></div>
+  <div class="solutions-bg-glow solutions-bg-center"></div>
+  <div class="solutions-bg-glow solutions-bg-right"></div>
+
+  <p class="section-label">Why media ala carte?</p>
+
+  <h2 class="section-title">
+    Our All <span>Solution</span> for
+    <br />
+    Smarter Media Buying
+  </h2>
+
+  <div class="solutions-layout">
+    <!-- LEFT LARGE IMAGE CARD -->
+    <article class="solution-image-card">
+      <img
+        src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80"
+        alt="Media planning"
+      />
+
+      <div class="image-overlay"></div>
+
+      <div class="image-card-content">
+        <p>We simplify media buying with data, automation, and collaboration to maximize ROI</p>
+
+        <button class="image-cta-btn" type="button">Get Started</button>
+      </div>
+    </article>
+
+    <article class="feature-card top-card">
+      <div class="feature-icon">
+        <mat-icon>{{ campaignCard.icon }}</mat-icon>
+      </div>
+
+      <h3>{{ campaignCard.title }}</h3>
+      <p>{{ campaignCard.description }}</p>
+
+      <button class="arrow-btn" type="button">
+        <mat-icon>north_east</mat-icon>
+      </button>
+    </article>
+
+    @for (feature of bottomCards; track feature.title) {
+      <article class="feature-card bottom-card" [class.highlighted]="feature.highlighted">
+        <div class="feature-icon">
+          <mat-icon>{{ feature.icon }}</mat-icon>
+        </div>
+
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+
+        <button class="arrow-btn" type="button">
+          <mat-icon>north_east</mat-icon>
+        </button>
+      </article>
+    }
+  </div>
+</section>
